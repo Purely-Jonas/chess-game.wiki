@@ -59,18 +59,6 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 </td>
 </tr>
 </table>
-<pre>
-         <b>0-63 bits                 White pawn bitboard<b>          Black pawn bitboard</b>
-8  63 62 61 60 59 58 57 56    8  0  0  0  0  0  0  0  0    8  0  0  0  0  0  0  0  0
-7  55 54 53 52 51 50 49 48    7  0  0  0  0  0  0  0  0    7  1  1  1  1  1  1  1  1
-6  47 46 45 44 43 42 41 40    6  0  0  0  0  0  0  0  0    6  0  0  0  0  0  0  0  0
-5  39 38 37 36 35 34 33 32    5  0  0  0  0  0  0  0  0    5  0  0  0  0  0  0  0  0
-4  31 30 29 28 27 26 25 24    4  0  0  0  0  0  0  0  0    4  0  0  0  0  0  0  0  0
-3  23 22 21 20 19 18 17 16    3  0  0  0  0  0  0  0  0    3  0  0  0  0  0  0  0  0
-2  15 14 13 12 11 10 09 08    2  1  1  1  1  1  1  1  1    2  0  0  0  0  0  0  0  0
-1  07 06 05 04 03 02 01 00    1  0  0  0  0  0  0  0  0    1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H        A  B  C  D  E  D  G  H       A  B  C  D  E  D  G  H
-</pre>
 
 # <i><a href="github.com">lookup-white-pawn-moves</a></i>
 
@@ -82,7 +70,14 @@ A white pawn has 4 possible moves that it can moves it can make initially:
 It can move 1 or 2 steps forward as well as an attack on the diagonal left or right. Moving forward requires there to be no opponent or own pieces in front of it. If the pawn has already moved once, it can no longer move two squares forward per move.
 Attacking on the diagonal requires that an opponent piece is placed on that diagonal.
 
-In the pawn-bitboard below, we want to simulate all its possible moves. We do so by setting the bit at every position it can move to from its current position.
+It can be summed up to these 4 moves:
+* Single-push 
+* Double-push
+* Diagonal left attack
+* Diagonal right attack
+
+
+In the pawn-bitboard below, we want to simulate all its possible moves. We do so by setting the bit at every possible move position from the pawns current position.
 
 <table>
 <tr>
@@ -122,11 +117,18 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 </td>
 </tr>
 </table>
-We already know 
 
+Setting these bits can basically be simulated with 4 bitshift operations
+ 1. Single-push - Bit-shifting the pawn bitboard by 8 to the left.
+ 2. Double-push - Bit-shifting the pawn bitboard by 16 to the left.
+ 3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
+ 4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
+This leaves us with 4 bitboards that can be unioned using bit-wise OR operation. 
 
 ### Directions
+How many bits needed to shift to the left to move in a specific direction 
+
 ```
 northwest    north   northeast           
         +9    +8    +7
@@ -146,18 +148,4 @@ southwest    south   southeast
 * Double-push
 * Diagonal left attack
 * Diagonal right attack
-
-
-
-
-### Directions
-```
-northwest    north   northeast           
-        +9    +8    +7
-            \  |  /
-west     1 <-  0 -> -1    east
-            /  |  \
-        -7    -8    -9
-southwest    south   southeast
-```
 
