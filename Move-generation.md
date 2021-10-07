@@ -181,7 +181,7 @@ Setting these bits can basically be simulated with 4 bitshift operations
  3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
-This leaves us with 4 bitboards. However, we can only make these moves if there are opponent pieces on the diagonal and no blocking pieces in front.
+This leaves us with 4 bitboards representing each move. However, we can only make these moves if there are opponent pieces on the diagonal and no blocking pieces in front.
 
 <table>
 <tr>
@@ -211,7 +211,7 @@ This leaves us with 4 bitboards. However, we can only make these moves if there 
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  <b>1</b>  0  0  0  0  0 
+3  0  0  <strong>1</strong>  0  0  0  0  0 
 2  0  0  0  0  0  0  0  0  
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H 
@@ -226,7 +226,7 @@ This leaves us with 4 bitboards. However, we can only make these moves if there 
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  <b>1</b>  0  0  0  0  0 
+3  0  0  <strong>1</strong>  0  0  0  0  0 
 2  0  0  0  0  0  0  0  0  
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H 
@@ -235,7 +235,58 @@ This leaves us with 4 bitboards. However, we can only make these moves if there 
 </td>
 </tr>
 </table>
+<table>
+<tr>
+<th>Single-push | <br>Double-push</th>
+<th>Empty-slots</th>
+<th>Single-push | <br>Double-push & <br>Empty slots</th>
+</tr>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  <b>1</b>  0  0  0  0  0  0
+3  0  <b>1</b>  0  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
 
+</td>
+</tr>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  1  1  0  0  0  0  0
+6  1  1  1  1  1  1  1  1
+5  1  1  1  1  1  1  1  1
+4  1  1  1  1  1  1  1  1
+3  1  <strong>0</strong>  1  1  1  1  1  1 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+</tr>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  <strong>1</strong>  0  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+</tr>
+</table>
 
 For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
 
