@@ -7,7 +7,8 @@ This page contains descriptions of the general logic behind finding possible mov
 
 
 ## Chess board representation recap - LINK TO BOARD REPRESENTATION
-Our chess board is represented using 15 different bitboards. One for each piece white and black piece. 
+Our chess board is represented using 15 different bitboards. One for each piece white and black piece.
+<font size="10" face="Courier New" > 
 <table>
 <tr>
 <th>0-63 bit positons</th>
@@ -61,6 +62,7 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 </td>
 </tr>
 </table>
+</font>
 
 # <i><a href="github.com">lookup-white-pawn-moves</a></i>
 
@@ -143,7 +145,7 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 
 </td>
 <td style="text-align:center">
-
+<font size="1"> This is my text number1</font> 
 <pre>
 8  0  0  0  0  0  0  0  0
 7  0  0  0  0  0  0  0  0
@@ -153,7 +155,7 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 3  <b>1</b>  0  0  0  0  0  0  0 
 2  0  0  0  0  0  0  0  0  
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 </td>
 <td style="text-align:center">
