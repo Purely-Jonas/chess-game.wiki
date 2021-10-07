@@ -179,12 +179,68 @@ Setting these bits can basically be simulated with 4 bitshift operations
  3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
-This leaves us with 4 bitboards that can be unioned using bit-wise OR operation. For an overview of the amount of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
+This leaves us with 4 bitboards. However, we can only make these moves if there are opponent pieces on the diagonal and no blocking pieces in front.
 
-### Edgecases
+<table>
+<tr>
+<th>Diagonal left attack | <br>Diagonal right attack</th>
+<th>Opponent pieces</th>
+<th>Diagonal left attack | <br>Diagonal right attack & <br>Opponent pieces</th>
+</tr>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  <b>1</b>  0  <b>1</b>  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+</tr>
+<td style="text-align:center">
+<pre>
+8  1  1  1  1  1  1  1  1
+7  1  1  0  1  1  1  1  1
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  0  <b>1</b>  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+</tr>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  0  <b>1</b>  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+</tr>
+</table>
+
+
+For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
+
+### Edge cases
 * After pawn has moved, it can no longer move 2 spaces per move.
-* Attacking diagonal left, when pawn is on A
-* Attacking diagonal right, when pawn is on H
+* Attacking diagonal left, when a pawn is on A
+* Attacking diagonal right, when a pawn is on H
 
 
 ### En passant
