@@ -4,7 +4,9 @@ This page contains descriptions of the general logic behind finding possible mov
 * Understanding bitwise operations
 
 
-# Chess board representation recap - LINK TO BOARD REPRESENTATION
+
+
+## Chess board representation recap - LINK TO BOARD REPRESENTATION
 Our chess board is represented using 15 different bitboards. One for each piece white and black piece. 
 <table>
 <tr>
@@ -62,7 +64,7 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 
 # <i><a href="github.com">lookup-white-pawn-moves</a></i>
 
-A white pawn has 4 possible moves that it can moves it can make initially:
+A white pawn has 4 possible moves that it can make initially:
         
            2
         3  1  4
@@ -79,10 +81,9 @@ It can be summed up to these 4 moves:
 
 In the pawn-bitboard below, we want to simulate all its possible moves. We do so by setting the bit at every possible move position from the pawns current position.
 
-<table>
+<table style="width:100%">
 <tr>
 <th>White pawn bitboard (Current)</th>
-<th>Possible moves (Target)</th>
 </tr>
 <tr>
 <td style="text-align:center">
@@ -100,19 +101,73 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 ```
 
 </td>
+</tr>
+</table>
+
+<table style="width:100%">
+<tr>
+<th>Pawn bitboard << 8 = <br>Single push</th>
+<th>Pawn bitboard << 16 = <br>Double push</th>
+<th>Pawn bitboard << 9 =<br> Diagonal left attack</th>
+<th>Pawn bitboard << 7 =<br>Diagonal right attac</th>
+</tr>
+<tr>
 <td style="text-align:center">
 
-```
+<pre>
 8  0  0  0  0  0  0  0  0
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  1  0  0  0  0  0  0
-3  1  1  1  0  0  0  0  0 
+4  0  0  0  0  0  0  0  0
+3  0  <b>1</b>  0  0  0  0  0  0 
 2  0  0  0  0  0  0  0  0  
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H 
-```
+</pre>
+
+</td>
+<td style="text-align:center">
+
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  <b>1</b>  0  0  0  0  0  0
+3  0  0  0  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+
+</td>
+<td style="text-align:center">
+
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  <b>1</b>  0  0  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
+</td>
+<td style="text-align:center">
+<pre>
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  0  <b>1</b>  0  0  0  0  0 
+2  0  0  0  0  0  0  0  0  
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H 
+</pre>
 
 </td>
 </tr>
@@ -124,28 +179,13 @@ Setting these bits can basically be simulated with 4 bitshift operations
  3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
-This leaves us with 4 bitboards that can be unioned using bit-wise OR operation. 
+This leaves us with 4 bitboards that can be unioned using bit-wise OR operation. For an overview of the amount of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
 
-### Directions
-How many bits needed to shift to the left to move in a specific direction 
-
-```
-northwest    north   northeast           
-        +9    +8    +7
-            \  |  /
-west     1 <-  0 -> -1    east
-            /  |  \
-        -7    -8    -9
-southwest    south   southeast
-```
+### Edgecases
+* After pawn has moved, it can no longer move 2 spaces per move.
+* Attacking diagonal left, when pawn is on A
+* Attacking diagonal right, when pawn is on H
 
 
-
-
-
-### Steps to calculate pawn moves
-* Single-push 
-* Double-push
-* Diagonal left attack
-* Diagonal right attack
-
+### En passant
+TODO
