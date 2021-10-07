@@ -181,6 +181,8 @@ Setting these bits can basically be simulated with 4 bitshift operations
  3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
+For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
+
 This leaves us with 4 bitboards representing each move. However, we can only make these moves if there are opponent pieces on the diagonal and no blocking pieces in front.
 
 <table>
@@ -287,8 +289,6 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 </td>
 </tr>
 </table>
-
-For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
 
 ### Edge cases
 * After pawn has moved, it can no longer move 2 spaces per move.
