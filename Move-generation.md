@@ -19,15 +19,15 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 <td style="text-align:center">
 
 ```
-8  63 62 61 60 59 58 57 56 
-7  55 54 53 52 51 50 49 48 
-6  47 46 45 44 43 42 41 40 
+8  63 62 61 60 59 58 57 56
+7  55 54 53 52 51 50 49 48
+6  47 46 45 44 43 42 41 40
 5  39 38 37 36 35 34 33 32
-4  31 30 29 28 27 26 25 24  
+4  31 30 29 28 27 26 25 24
 3  23 22 21 20 19 18 17 16
-2  15 14 13 12 11 10 09 08 
+2  15 14 13 12 11 10 09 08
 1  07 06 05 04 03 02 01 00
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 ```
 
 </td>
@@ -39,10 +39,10 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0 
-2  1  1  1  1  1  1  1  1  
+3  0  0  0  0  0  0  0  0
+2  1  1  1  1  1  1  1  1
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 ```
 
 </td>
@@ -54,10 +54,10 @@ Our chess board is represented using 15 different bitboards. One for each piece 
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  0  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 ```
 </td>
 </tr>
@@ -97,9 +97,9 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
 3  0  0  0  0  0  0  0  0
-2  0  1  0  0  0  0  0  0  
+2  0  1  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H  
+   A  B  C  D  E  D  G  H
 ```
 
 </td>
@@ -122,10 +122,10 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  <b>1</b>  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  <b>1</b>  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -137,10 +137,10 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  <b>1</b>  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  0  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -152,8 +152,8 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  <b>1</b>  0  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  <b>1</b>  0  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
 </pre>
@@ -165,10 +165,10 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  <b>1</b>  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  0  <b>1</b>  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -198,10 +198,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  <b>1</b>  0  <b>1</b>  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  <b>1</b>  0  <b>1</b>  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -213,10 +213,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  1  0  0  0  0  0  0
-3  0  0  <strong>1</strong>  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  0  <strong>1</strong>  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -228,10 +228,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  <strong>1</strong>  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  0  <strong>1</strong>  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -250,10 +250,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  <b>1</b>  0  0  0  0  0  0
-3  0  <b>1</b>  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  <b>1</b>  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -265,10 +265,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  1  1  1  1  1  1  1  1
 5  1  1  1  1  1  1  1  1
 4  1  0  1  1  1  1  1  1
-3  1  1  1  1  1  1  1  1 
-2  0  0  0  0  0  0  0  0  
+3  1  1  1  1  1  1  1  1
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
@@ -280,10 +280,10 @@ This leaves us with 4 bitboards representing each move. However, we can only mak
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  <strong>1</strong>  0  0  0  0  0  0 
-2  0  0  0  0  0  0  0  0  
+3  0  <strong>1</strong>  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H 
+   A  B  C  D  E  D  G  H
 </pre>
 
 </td>
