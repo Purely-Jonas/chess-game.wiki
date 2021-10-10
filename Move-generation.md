@@ -177,7 +177,7 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 
 Setting these bits can basically be simulated with 4 bitshift operations
  1. Single-push - Bit-shifting the pawn bitboard by 8 to the left.
- 2. Double-push - Bit-shifting the pawn bitboard by 16 to the left.
+ 2. Double-push - Bit-shifting the single-push bitboard by 8 to the left.
  3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
