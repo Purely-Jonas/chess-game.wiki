@@ -145,7 +145,6 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 
 </td>
 <td style="text-align:center">
-<font size="1"> This is my text number1</font> 
 <pre>
 8  0  0  0  0  0  0  0  0
 7  0  0  0  0  0  0  0  0
