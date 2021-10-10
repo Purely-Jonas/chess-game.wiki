@@ -109,7 +109,7 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 <table style="width:100%">
 <tr>
 <th>Pawn bitboard << 8 = <br>Single push</th>
-<th>Pawn bitboard << 16 = <br>Double push</th>
+<th>Single push bitboard << 8 = <br>Double push</th>
 <th>Pawn bitboard << 9 =<br> Diagonal left attack</th>
 <th>Pawn bitboard << 7 =<br>Diagonal right attac</th>
 </tr>
