@@ -1,12 +1,9 @@
 This page contains descriptions of the general logic behind finding possible moves for each piece.
-## Prerequisites to follow along:
+# Prerequisites to follow along:
 * Understanding Bit-shifting - https://www.interviewcake.com/concept/java/bit-shift
 * Understanding bitwise operations
 
-
-
-
-## Chess board representation recap - LINK TO BOARD REPRESENTATION
+# Chess board representation recap - LINK TO BOARD REPRESENTATION
 Our chess board is represented using 15 different bitboards. One for each piece white and black piece.
 <font size="10" face="Courier New" > 
 <table>
@@ -106,14 +103,24 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 </tr>
 </table>
 
-Setting these bits can basically be simulated with 4 bitshift operations
- 1. Single-push - Bit-shifting the pawn bitboard by 8 to the left. 
- 2. Double-push - Bit-shifting the single-push bitboard by 8 to the left.
- 3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
+## Finding Possible moves
+Since there are 4 possible pawn moves these bits can basically be simulated with 4 bitshift operations.
+
+### Single-push
+To simulate the pawn moving one step forward, we can bitshift the pawn bitboard 8 to the left. (Pawn-bitboard << 8)
+We also need to make sure there are currently no other pieces blocking this square. - (Pawn-bitboard << 8) & empty-squares
+
+### Double-push
+
+
+### Diagonal left attack
+
+### Diagonal right attack
+ 2. Double-push - Bit-shifting the single-push bitboard by 8 to the left. ((Single-push & rank-3) << 8) & empty-squares
+ 3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left. 
  4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
 
 For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
-
 
 <table style="width:100%">
 <tr>
