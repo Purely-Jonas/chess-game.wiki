@@ -106,6 +106,15 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 </tr>
 </table>
 
+Setting these bits can basically be simulated with 4 bitshift operations
+ 1. Single-push - Bit-shifting the pawn bitboard by 8 to the left. 
+ 2. Double-push - Bit-shifting the single-push bitboard by 8 to the left.
+ 3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
+ 4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
+
+For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
+
+
 <table style="width:100%">
 <tr>
 <th>Pawn bitboard << 8 = <br>Single push</th>
@@ -173,14 +182,6 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 </td>
 </tr>
 </table>
-
-Setting these bits can basically be simulated with 4 bitshift operations
- 1. Single-push - Bit-shifting the pawn bitboard by 8 to the left.
- 2. Double-push - Bit-shifting the single-push bitboard by 8 to the left.
- 3. Diagonal left attack - Bit-shifting the pawn bitboard by 9 to the left.
- 4. Diagonal right attack - Bit-shifting the pawn bitboard by 7 to the left.
-
-For an overview of the number of shifts needed to move in a specific direction see INSERT DIRECTIONS DOCUMENTATION LINK
 
 This leaves us with 4 bitboards representing each move. However, we can only make these moves if there are opponent pieces on the diagonal and no blocking pieces in front.
 
