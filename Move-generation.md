@@ -2,67 +2,10 @@ This page contains descriptions of the general logic behind finding possible mov
 # Prerequisites to follow along:
 * Understanding Bit-shifting - https://www.interviewcake.com/concept/java/bit-shift
 * Understanding bitwise operations
+* Understanding bitboards and the board representation used in this project - [See board representation wiki](https://github.com/Jonas-DaiMa/chess-game/wiki/Board-representation)
 
-# Chess board representation recap - LINK TO BOARD REPRESENTATION
-Our chess board is represented using 15 different bitboards. One for each piece white and black piece.
-<font size="10" face="Courier New" > 
-<table>
-<tr>
-<th>0-63 bit positons</th>
-<th>White pawn bitboard</th>
-<th>Black pawn bitboard</th>
-</tr>
-<tr>
-<td style="text-align:center">
-
-```
-8  63 62 61 60 59 58 57 56
-7  55 54 53 52 51 50 49 48
-6  47 46 45 44 43 42 41 40
-5  39 38 37 36 35 34 33 32
-4  31 30 29 28 27 26 25 24
-3  23 22 21 20 19 18 17 16
-2  15 14 13 12 11 10 09 08
-1  07 06 05 04 03 02 01 00
-   A  B  C  D  E  D  G  H
-```
-
-</td>
-<td style="text-align:center">
-
-```
-8  0  0  0  0  0  0  0  0
-7  0  0  0  0  0  0  0  0
-6  0  0  0  0  0  0  0  0
-5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0
-2  1  1  1  1  1  1  1  1
-1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H
-```
-
-</td>
-<td>
-
-```
-8  0  0  0  0  0  0  0  0
-7  1  1  1  1  1  1  1  1
-6  0  0  0  0  0  0  0  0
-5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0
-2  0  0  0  0  0  0  0  0
-1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H
-```
-</td>
-</tr>
-</table>
-</font>
 
 # <i><a href="github.com">lookup-white-pawn-moves</a></i>
-
 A white pawn has 4 possible moves that it can make initially:
         
            2
@@ -76,7 +19,6 @@ It can be summed up to these 4 moves:
 * Double-push
 * Diagonal left attack
 * Diagonal right attack
-
 
 In the pawn-bitboard below, we want to simulate all its possible moves. We do so by setting the bit at every possible move position from the pawns current position.
 
