@@ -49,10 +49,223 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 Since there are 4 possible pawn moves these bits can basically be simulated with 4 bitshift operations.
 
 ### Single-push
-To simulate the pawn moving one step forward, we can bitshift the pawn bitboard 8 to the left. (Pawn-bitboard << 8)
-We also need to make sure there are currently no other pieces blocking this square. - (Pawn-bitboard << 8) & empty-squares
+To simulate the pawn moving one step forward, we can bitshift the pawn bitboard 8 to the left. `(Pawn-bitboard << 8)`
+We also need to make sure there are currently no other pieces blocking this square. - `(Pawn-bitboard << 8) & empty-squares`
+<table style="width:100%">
+<tr>
+<th>Pawn-bitboard</th>
+<th></th>
+<th>(Pawn-bitboard << 8)</th>
+<th></th>
+<th>empty-squares</th>
+<th></th>
+<th>Single-push</th>
+</tr>
+<tr>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  0  0  0  0  0  0  0
+2  0  1  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td> << 8</td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  1  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td>&</td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  1  1  0  0  0  0  0
+6  1  1  1  1  1  1  1  1
+5  1  1  1  1  1  1  1  1
+4  1  0  1  1  1  1  1  1
+3  1  1  0  1  1  1  1  1
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td>=</td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  1  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+</tr>
+</table>
 
 ### Double-push
+Simulating double-push is not as simple as bit-shifting by 16. If we only bitshift 16, we do not account for a blocking piece on the square right in front. Therefore the possibility of moving two steps is dependent on if single-push is possible. If so we can bitshift an additional 8 bits to the left `(single-push << 8)`. <br>
+Double-move is only possible if the pawn is located on its initial square. To account for this we can check if the result of single-push is on rank 3 `((single-push & rank3) << 8)`. <br>
+To also account for possible blocking pieces we use bit-wise on empty-squares `((Single-push & Rank-3) << 8) & Empty-squares`.
+
+
+<table style="width:100%">
+<tr>
+<th>Single-push</th>
+<th></th>
+<th>Rank3</th>
+<th></th>
+<th>(Single-push & Rank3)</th>
+</tr>
+<tr>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  1  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td> & </td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  1  1  1  1  1  1  1  1
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td> = </td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  1  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+</tr>
+</table>
+<table style="width:100%">
+<tr>
+<th>(Single-push & Rank3)</th>
+<th>((Single-push & Rank3) << 8)</th>
+<th></th>
+<th>Empty-squares</th>
+<th></th>
+<th>Double-push</th>
+</tr>
+<tr>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  1  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  1  0  0  0  0  0  0
+3  0  0  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td> & </td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  1  1  0  0  0  0  0
+6  1  1  1  1  1  1  1  1
+5  1  1  1  1  1  1  1  1
+4  1  0  1  1  1  1  1  1
+3  1  1  0  1  1  1  1  1
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+<td> = </td>
+<td style="text-align:center">
+
+```
+8  0  0  0  0  0  0  0  0
+7  0  0  0  0  0  0  0  0
+6  0  0  0  0  0  0  0  0
+5  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  0  0
+3  0  0  0  0  0  0  0  0
+2  0  0  0  0  0  0  0  0
+1  0  0  0  0  0  0  0  0
+   A  B  C  D  E  D  G  H
+```
+
+</td>
+</tr>
+</table>
 
 
 ### Diagonal left attack
