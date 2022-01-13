@@ -25,6 +25,7 @@ And a knight can also move in 8 directions:
 
 Because these moves are not affected by blocking pieces the same as a sliding piece, we can find these moves every time using the exact same bit-shifting numbers.
 
+##Directions king and pawns
 Here are the directions or amount to bitshift to simulate a given position for a king and pawns
 
  northwest    north   northeast
@@ -35,7 +36,7 @@ Here are the directions or amount to bitshift to simulate a given position for a
          -7    -8    -9
  southwest    south   southeast
 
-
+##Directions knight
 Here are the directions for a knight:
 The naming represents a move in each direction -> North north east, would be two spaces up and one to the right
          noNoWe    noNoEa
