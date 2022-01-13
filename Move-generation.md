@@ -35,8 +35,8 @@ In the pawn-bitboard below, we want to simulate all its possible moves. We do so
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0
-2  0  1  0  0  0  0  0  0
+3  0  0  0  1  0  0  0  0
+2  0  1  0  0  0  0  1  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
 ```
@@ -53,8 +53,6 @@ To simulate the pawn moving one step forward, we can bitshift the pawn bitboard 
 We also need to make sure there are currently no other pieces blocking this square. - `(Pawn-bitboard << 8) & empty-squares`
 <table style="width:100%">
 <tr>
-<th>Pawn-bitboard</th>
-<th></th>
 <th>(Pawn-bitboard << 8)</th>
 <th></th>
 <th>empty-squares</th>
@@ -69,24 +67,8 @@ We also need to make sure there are currently no other pieces blocking this squa
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  0  0  0  0  0  0  0
-2  0  1  0  0  0  0  0  0
-1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H
-```
-
-</td>
-<td> << 8</td>
-<td style="text-align:center">
-
-```
-8  0  0  0  0  0  0  0  0
-7  0  0  0  0  0  0  0  0
-6  0  0  0  0  0  0  0  0
-5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  1  0  0  0  0  0  0
+4  0  0  0  1  0  0  0  0
+3  0  1  0  0  0  0  1  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
@@ -102,7 +84,7 @@ We also need to make sure there are currently no other pieces blocking this squa
 6  1  1  1  1  1  1  1  1
 5  1  1  1  1  1  1  1  1
 4  1  0  1  1  1  1  1  1
-3  1  1  0  1  1  1  1  1
+3  1  1  0  0  1  1  1  1
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
@@ -117,8 +99,8 @@ We also need to make sure there are currently no other pieces blocking this squa
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  1  0  0  0  0  0  0
+4  0  0  0  1  0  0  0  0
+3  0  1  0  0  0  0  1  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
@@ -150,8 +132,8 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  1  0  0  0  0  0  0
+4  0  0  0  1  0  0  0  0
+3  0  1  0  0  0  0  1  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
@@ -183,7 +165,7 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
 4  0  0  0  0  0  0  0  0
-3  0  1  0  0  0  0  0  0
+3  0  1  0  0  0  0  1  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
@@ -194,7 +176,6 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 </table>
 <table style="width:100%">
 <tr>
-<th>(Single-push & Rank3)</th>
 <th>((Single-push & Rank3) << 8)</th>
 <th></th>
 <th>Empty-squares</th>
@@ -209,22 +190,7 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
-3  0  1  0  0  0  0  0  0
-2  0  0  0  0  0  0  0  0
-1  0  0  0  0  0  0  0  0
-   A  B  C  D  E  D  G  H
-```
-
-</td>
-<td style="text-align:center">
-
-```
-8  0  0  0  0  0  0  0  0
-7  0  0  0  0  0  0  0  0
-6  0  0  0  0  0  0  0  0
-5  0  0  0  0  0  0  0  0
-4  0  1  0  0  0  0  0  0
+4  0  1  0  0  0  0  1  0
 3  0  0  0  0  0  0  0  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
@@ -241,11 +207,12 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 6  1  1  1  1  1  1  1  1
 5  1  1  1  1  1  1  1  1
 4  1  0  1  1  1  1  1  1
-3  1  1  0  1  1  1  1  1
+3  1  1  0  0  1  1  1  1
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
    A  B  C  D  E  D  G  H
 ```
+
 
 </td>
 <td> = </td>
@@ -256,7 +223,7 @@ To also account for possible blocking pieces we use bit-wise on empty-squares `(
 7  0  0  0  0  0  0  0  0
 6  0  0  0  0  0  0  0  0
 5  0  0  0  0  0  0  0  0
-4  0  0  0  0  0  0  0  0
+4  0  0  0  0  0  0  1  0
 3  0  0  0  0  0  0  0  0
 2  0  0  0  0  0  0  0  0
 1  0  0  0  0  0  0  0  0
