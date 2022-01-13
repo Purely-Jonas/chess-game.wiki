@@ -4,8 +4,7 @@ This page will go into much less detail than the [Pawn move generation page](htt
 # Prerequisites to follow along:
 * Understanding Bit-shifting - https://www.interviewcake.com/concept/java/bit-shift
 * Understanding bitwise operations
-* Understanding bitboards and the board representation used in this project - [See board representation wiki](https://github.com/Jonas-DaiMa/chess-game/wiki/Board-representation)
-* 
+* Understanding bitboards and the board representation used in this project - [See board representation wiki](https://github.com/Jonas-DaiMa/chess-game/wiki/Board-representation) 
 
 # <i><a href="github.com">lookup-king-moves</a></i>
 A king can move in 8 different directions
