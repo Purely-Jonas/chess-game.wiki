@@ -95,14 +95,14 @@ To avoid moving outside of the board just like with pawns, we utilize some helpe
 See [the directions page](https://github.com/Jonas-DaiMa/chess-game/wiki/Directions#directions-king-and-pawns) to get an overview of the number of bitshifts to calculate a move in a specific direction.
 
 This is how each single move is calculated:
-1. ((king bitboard << 9) & not-A-file)
+1. ((king bitboard & not-A-file) << 9)
 2. (king bitboard << 8)
-3. ((king bitboard << 7) & not-H-file)
-4. ((king bitboard >>> 1) & not-H-file)
-5. ((king bitboard >>> 9) & not-H-file)
+3. ((king bitboard & not-H-file) << 7)
+4. ((king bitboard & not-H-file) >>> 1)
+5. ((king bitboard & not-H-file) >>> 9) 
 6. (king bitboard >>> 7)
-7. ((king bitboard >>> 7) & not-A-file)
-8. ((king bitboard << 1) & not-A-file)
+7. ((king bitboard & not-A-file) >>> 7)
+8. ((king bitboard & not-A-file) << 1)
 
 
 Last but not least each we need to make sure that there is not one of our own pieces on those squares.
