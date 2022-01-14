@@ -8,7 +8,7 @@ This page contains descriptions of the general logic behind finding possible mov
 * Understanding bitboards and the board representation used in this project - [See board representation wiki](https://github.com/Jonas-DaiMa/chess-game/wiki/Board-representation)
 
 
-# <i><a href="github.com">lookup-white-pawn-moves</a></i>
+# <i><a href="github.com">White Pawn Moves</a></i>
 A white pawn has 4 possible moves that it can make initially:
         
            2
@@ -506,6 +506,7 @@ TODO
 
 ### Final board
 Now we've calculated all possible pawn moves. We can now use the bitwise or operator to combine all moves into one bitboard:
+For black pawns the same rules apply, its just the opposite. If you want to simulate moving one piece, you instead have bitshift 8 to the right and so on.
 
 <table style="width:100%">
 <tr>
