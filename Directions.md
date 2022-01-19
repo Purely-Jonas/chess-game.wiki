@@ -1,4 +1,4 @@
-Non-sliding pieces are pieces such as the king, knights, and pawns  These are usually the easiest pieces to calculate because other pieces around them do not affect how far each piece can move. Such as a queen, that can only move from A1 to A8 if there are no blocking pieces in between.
+Non-sliding pieces are pieces such as the king, knights, and pawns. The moves of these pieces are usually the easiest to calculate because other pieces around them do not affect how far each piece can move. Such as a queen, that can only move from A1 to A8 if there are no blocking pieces in between.
 
 One can utilize a set of directions or a specified number to bitshift to quickly and effectively calculate the moves of non-sliding pieces. 
 To simulate a white-pawn move straight forward one can bitshift the pawn bitboard by 8 to the left. The same goes for both the king and the knight
