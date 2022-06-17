@@ -124,7 +124,7 @@ Calculating each move is fairly simple and requires only 6 bitboards
 </tr>
 </table>
 
-Calculating the moves of knights share the same problems as with pawns and kings. Moving outside the board is a real possibility and since the pawn can move two squares to either direction, it can now occour on the H G A and B files.
+Calculating the moves of knights share the same problems as with pawns and kings. Moving outside the board is a real possibility and since the knight can move two squares in either direction, it can now occur on the H G A, and B files.
 To avoid moving outside of the board we utilize some helper bitboards not-H-file, not-HG-file, not-AB-file, and not-AB-file. If the knight is on A, we don't want to calculate positions to the left and if the knight is on H we do not want to calculate positions to the right (Since they will be off the board). 
 
 See [the directions page](https://github.com/Jonas-DaiMa/chess-game/wiki/Directions#directions-knight) to get an overview of the number of bitshifts to calculate a move in a specific direction.
@@ -140,7 +140,7 @@ This is how each single move is calculated:
 7. knight-so-so-w ((knight bitboard & not-A-file) >>> 15)
 8. knight-so-w-w ((knight bitboard & not-AB-file) >>> 6)
 
-Last but not least each we need to make sure that there is not one of our own pieces on those squares.
+Last but not least we need to make sure that there is not one of our own pieces on those squares.
 The way we can do that is by taking the inverse of Own pieces bitboard using the bitwise NOT operator '~' (~Own pieces bitboard)
 
 Then we can use the bitwise and operator '&' to remove all moves where our own pieces already are located
