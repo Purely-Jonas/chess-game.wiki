@@ -10,7 +10,7 @@ Looking at the bitboards below the possible moves of the White rook should look 
 <table style="width:100%">
 <tr>
 <th>White rook bitboard</th>
-<th>Black pawns bitboard (blocking pieces)</th>
+<th>Black pawns bitboard<br>(blocking pieces)</th>
 <th>Possible rook moves</th>
 </tr>
 <tr>
