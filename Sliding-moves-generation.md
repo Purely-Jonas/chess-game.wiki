@@ -49,7 +49,7 @@ Looking at the bitboards below the possible moves of the White rook should look 
 ```
 8  0  0  0  0  0  1  0  0
 7  0  0  0  0  0  1  0  0
-6  0  1  1  1  1  1  1  1
+6  0  1  1  1  1  0  1  1
 5  0  0  0  0  0  1  0  0
 4  0  0  0  0  0  1  0  0
 3  0  0  0  0  0  1  0  0
